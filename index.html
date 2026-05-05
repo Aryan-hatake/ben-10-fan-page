@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the official Ben 10 fan page - discover Omnitrix, aliens, and the adventures of Ben Tennyson!">
+    <meta name="keywords" content="Ben 10, Omnitrix, aliens, Cartoon Network, Ben Tennyson, Gwen Tennyson, Kevin Levin">
+    <title>Ben 10 Fan Page | Omnitrix Adventures</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23ff6b35%22 stroke=%22%23e53e3e%22 stroke-width=%222%22/><circle cx=%2250%22 cy=%2242%22 r=%2212%22 fill=%22%23ffd700%22/><circle cx=%2238%22 cy=%2248%22 r=%222%22 fill=%22%23000%22/><circle cx=%2262%22 cy=%2248%22 r=%222%22 fill=%22%23000%22/><path d="M45 58 Q50 62 55 58" stroke=%22%23000%22 stroke-width=%222%22 fill=%22none%22/></svg>" type="image/svg+xml">
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --primary-dark: #e53e3e;
+            --secondary: #4a90e2;
+            --accent: #ffd700;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            position: relative;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--dark);
+            border-radius: 50%;
+        }
+
+        .logo-text h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 10px 0;
+            transition: var(--transition);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(74, 144, 226, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Omnitrix Section */
+        .omnitrix {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+        }
+
+        .omnitrix h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .omnitrix p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .omnitrix-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .omnitrix-symbol {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .omnitrix-symbol::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--dark);
+            border-radius: 50%;
+        }
+
+        .omnitrix-symbol::after {
+            content: '⊙';
+            font-size: 2rem;
+            color: var(--dark);
+            position: relative;
+            z-index: 1;
+        }
+
+        .alien-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .alien-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .alien-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .alien-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .alien-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .alien-type {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Characters Section */
+        .characters {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .characters h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .character-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px 20px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .character-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .character-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .character-role {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--light);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .character-description {
+            font-size: 1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .gallery h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-label {
+            color: white;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Footer */
+        footer {
+            padding: 50px 0;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--glass);
+            border-radius: 50%;
+            color: var(--light);
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h2, .omnitrix h2, .characters h2, .gallery h2 {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .alien-card, .character-card {
+            animation: fadeIn 0.6s ease-out backwards;
+        }
+
+        .alien-card:nth-child(1) { animation-delay: 0.1s; }
+        .alien-card:nth-child(2) { animation-delay: 0.2s; }
+        .alien-card:nth-child(3) { animation-delay: 0.3s; }
+        .alien-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .character-card:nth-child(1) { animation-delay: 0.1s; }
+        .character-card:nth-child(2) { animation-delay: 0.2s; }
+        .character-card:nth-child(3) { animation-delay: 0.3s; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                padding: 20px 0;
+            }
+
+            .nav-menu.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .alien-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 20px;
+            }
+
+            .characters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .alien-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .omnitrix-display {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text">
+                        <h1>BEN 10</h1>
+                        <span>UNIVERSE</span>
+                    </div>
+                </div>
+                <nav>
+                    <button class="hamburger" aria-label="Toggle menu">☰</button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#omnitrix">Omnitrix</a></li>
+                        <li><a href="#characters">Characters</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Welcome to the Omnitrix Universe</h2>
+                    <p>Join Ben Tennyson on his intergalactic adventures across the universe. Transform into 10 different aliens and battle against evil forces!</p>
+                    <button class="cta-button" onclick="window.location.href='#omnitrix'">Explore Now</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Omnitrix Section -->
+        <section class="omnitrix" id="omnitrix">
+            <div class="container">
+                <h2>The Omnitrix</h2>
+                <p>The Omnitrix is an advanced, multi-functional wrist device created by the Plumber's Guild. It allows the user to transform into 10 different alien species, each with unique abilities and powers.</p>
+
+                <div class="omnitrix-display">
+                    <div class="omnitrix-symbol"></div>
+                    <div class="alien-grid">
+                        <div class="alien-card">
+                            <div class="alien-icon">🦖</div>
+                            <div class="alien-name">Diamondhead</div>
+                            <div class="alien-type">Petrosapien</div>
+                        </div>
+                        <div class="alien-card">
+                            <div class="alien-icon">🐺</div>
+                            <div class="alien-name">Wildvine</div>
+                            <div class="alien-type">Florauna</div>
+                        </div>
+                        <div class="alien-card">
+                            <div class="alien-icon">🦇</div>
+                            <div class="alien-name">Ghostfreak</div>
+                            <div class="alien-type">Ectonurite</div>
+                        </div>
+                        <div class="alien-card">
+                            <div class="alien-icon">🐙</div>
+                            <div class="alien-name">Ripjaws</div>
+                            <div class="alien-type">Amphibian</div>
+                        </div>
+                        <div class="alien-card">
+                            <div class="alien-icon">🦟</div>
+                            <div class="alien-name">Stinkfly</div>
+                            <div class="alien-type">Lepidopterran</div>
+                        </div>
+                        <div class="alien-card">
+                            <div class="alien-icon">🦖</div>
+                            <div class="alien-name">Four Arms</div>
+                            <div class="alien-type">Tetramand</div>
+                        </div>
+                        <div class="alien-card">
+                            <div class="alien-icon">🦇</div>
+                            <div class="alien-name">XLR8</div>
+                            <div class="alien-type">Kineceleran</div>
+                        </div>
+                        <div class="alien-card">
+                            <div class="alien-icon">🦟</div>
+                            <div class="alien-name">Heatblast</div>
+                            <div class="alien-type">Pyronite</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Characters Section -->
+        <section class="characters" id="characters">
+            <div class="container">
+                <h2>Meet the Team</h2>
+                <div class="characters-grid">
+                    <div class="character-card">
+                        <div class="character-image">👦</div>
+                        <div class="character-name">Ben Tennyson</div>
+                        <div class="character-role">HERO</div>
+                        <div class="character-description">The main protagonist who discovers the Omnitrix and becomes a superhero. Always ready for adventure with his catchphrase "It's hero time!"</div>
+                    </div>
+                    <div class="character-card">
+                        <div class="character-image">👧</div>
+                        <div class="character-name">Gwen Tennyson</div>
+                        <div class="character-role">TEAM LEADER</div>
+                        <div class="character-description">Ben's cousin who is skilled in magic and often leads the team. She's intelligent, brave, and always has a plan.</div>
+                    </div>
+                    <div class="character-card">
+                        <div class="character-image">👨</div>
+                        <div class="character-name">Kevin Levin</div>
+                        <div class="character-role">STRATEGIST</div>
+                        <div class="character-description">A former villain who joins Ben and Gwen. He has the power to absorb and manipulate matter, making him an invaluable team member.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery" id="gallery">
+            <div class="container">
+                <h2>Photo Gallery</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23333' width='200' height='200'/><text x='100' y='100' text-anchor='middle' dy='.3em' fill='%23fff' font-size='20'>Ben & Omnitrix</text></svg>" alt="Ben with Omnitrix">
+                        <div class="gallery-overlay">
+                            <span class="gallery-label">Ben's First Transformation</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23444' width='200' height='200'/><text x='100' y='100' text-anchor='middle' dy='.3em' fill='%23fff' font-size='20'>Gwen Magic</text></svg>" alt="Gwen using magic">
+                        <div class="gallery-overlay">
+                            <span class="gallery-label">Gwen's Spellcasting</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23555' width='200' height='200'/><text x='100' y='100' text-anchor='middle' dy='.3em' fill='%23fff' font-size='20'>Team Photo</text></svg>" alt="Team photo">
+                        <div class="gallery-overlay">
+                            <span class="gallery-label">The Team Together</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23666' width='200' height='200'/><text x='100' y='100' text-anchor='middle' dy='.3em' fill='%23fff' font-size='20'>Alien Battle</text></svg>" alt="Alien battle scene">
+                        <div class="gallery-overlay">
+                            <span class="gallery-label">Epic Showdown</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23777' width='200' height='200'/><text x='100' y='100' text-anchor='middle' dy='.3em' fill='%23fff' font-size='20'>Space Adventure</text></svg>" alt="Space adventure">
+                        <div class="gallery-overlay">
+                            <span class="gallery-label">Galactic Journey</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23888' width='200' height='200'/><text x='100' y='100' text-anchor='middle' dy='.3em' fill='%23fff' font-size='20'>Omnitrix Display</text></svg>" alt="Omnitrix display">
+                        <div class="gallery-overlay">
+                            <span class="gallery-label">The Omnitrix</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Facebook">📘</a>
+                    <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+                    <a href="#" class="social-link" aria-label="Instagram">📷</a>
+                    <a href="#" class="social-link" aria-label="YouTube">📺</a>
+                </div>
+                <p class="copyright">© 2024 Ben 10 Fan Page. All rights reserved. Not affiliated with Cartoon Network.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    navMenu.classList.remove('active');
+                }
